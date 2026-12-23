@@ -89,19 +89,23 @@ Set these as environment variables before starting the backend.
 ## Project layout
 
 ```
-backend/            FastAPI application
-  agents/           recon, vulnerability, exploitation and reporting agents
-  agentic_ai/       controller, orchestrator, background service
-  api/              REST and WebSocket endpoints
-  core/             database, redis, scheduler, notifications
-frontend/           React + TypeScript dashboard (Vite)
+backend/              FastAPI application
+  agents/             recon, vulnerability, exploitation and reporting agents
+  agentic_ai/         controller, orchestrator, background service
+  api/                REST and WebSocket endpoints
+  core/               database, redis, scheduler, notifications
+  workflows/templates scan workflow definitions
+frontend/             React + TypeScript dashboard (Vite)
 enterprise-vuln-app/  deliberately vulnerable app used as the benchmark target
-workflows/          scan workflow templates
 ```
 
-## Status
+## Limitations
 
-The four-phase pipeline, the API, the dashboard and the exploitation agents are implemented and were used for the benchmark above. Some agents are partial and return placeholder results instead of real tool output, most visibly the Nuclei, OSINT and secret-pattern agents; those are marked with comments in their modules. Nothing here replaces manual review: treat findings as leads to verify.
+- Three agents do not call their tool yet and return sample findings instead: the Nuclei agent, the repository-secret scanner and the OSINT agent. They are wired into the pipeline, so a scan that includes them reports placeholder results, not real ones. Everything in the benchmark table above is implemented.
+- The exploitation agents confirm a finding with a payload and a response match. They do not chain findings or escalate a confirmed bug into impact.
+- A missing tool is skipped with a warning rather than failing the scan, so a run without subfinder, httpx or nuclei installed is much weaker than the benchmark.
+- One target per scan, with headers and rate limits configurable per target. Authenticated crawling needs the session supplied by hand.
+- Findings are leads to verify, not a substitute for manual review.
 
 ## Licence
 
