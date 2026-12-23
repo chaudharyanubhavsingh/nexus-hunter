@@ -9,7 +9,7 @@ An autonomous web security scanner. Point it at a target and it runs reconnaissa
 | Phase | What it does | Agents |
 | --- | --- | --- |
 | 1. Reconnaissance | Subdomain enumeration, DNS, port scanning, HTTP probing, crawling, URL and parameter harvesting | `subfinder`, `assetfinder`, `amass`, `dnstwist`, `httpx`, `naabu`, `masscan`, `katana`, `gau`, `paramspider` |
-| 2. Vulnerability detection | Template and fuzzing checks, secret scanning, WAF fingerprinting, TLS posture | `nuclei`, `ffuf`, `gitleaks`, `wafw00f`, `ssl_tls` |
+| 2. Vulnerability detection | Fuzzing, secret scanning, WAF fingerprinting, TLS posture | `ffuf`, `gitleaks`, `wafw00f`, `ssl_tls` |
 | 3. Exploitation | Payload-based confirmation of SQLi, NoSQLi, XSS, SSRF, LFI, XXE, SSTI, command injection, deserialization, LDAP injection, file upload, JWT and business logic flaws | `exploitation_agents/`, `sqlmap` |
 | 4. Reporting | CVSS v3.1 scoring, then JSON, HTML and PDF output with an executive and a technical view | `reporting_agents/` |
 
@@ -65,7 +65,6 @@ The agents shell out to these binaries and skip any that are missing, so install
 | katana | crawling and endpoint discovery | `go install github.com/projectdiscovery/katana/cmd/katana@latest` | `NEXUS_KATANA_BIN` |
 | gau | URL harvesting from archives | `go install github.com/lc/gau/v2/cmd/gau@latest` | `NEXUS_GAU_BIN` |
 | paramspider | parameter discovery | from its repository (devanshbatham/ParamSpider) | `NEXUS_PARAMSPIDER_BIN` |
-| nuclei | template based checks | `go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest` | `NEXUS_NUCLEI_BIN` |
 | ffuf | content and parameter fuzzing | `go install github.com/ffuf/ffuf/v2@latest` | |
 | sqlmap | SQL injection confirmation | `pip install sqlmap` | |
 | wafw00f | WAF fingerprinting | `pip install wafw00f` | |
@@ -101,7 +100,7 @@ enterprise-vuln-app/  deliberately vulnerable app used as the benchmark target
 
 ## Limitations
 
-- Three agents do not call their tool yet and return sample findings instead: the Nuclei agent, the repository-secret scanner and the OSINT agent. They are wired into the pipeline, so a scan that includes them reports placeholder results, not real ones. Everything in the benchmark table above is implemented.
+- Three agents do not call their tool yet and return sample findings instead: the Nuclei agent, the repository-secret scanner and the OSINT agent. They are wired into the pipeline, so a scan that includes them reports placeholder results, not real ones. Everything in the benchmark above is implemented.
 - The exploitation agents confirm a finding with a payload and a response match. They do not chain findings or escalate a confirmed bug into impact.
 - A missing tool is skipped with a warning rather than failing the scan, so a run without subfinder, httpx or nuclei installed is much weaker than the benchmark.
 - One target per scan, with headers and rate limits configurable per target. Authenticated crawling needs the session supplied by hand.
