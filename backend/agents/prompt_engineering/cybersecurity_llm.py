@@ -78,17 +78,17 @@ class CyberSecurityLLM:
             "local": None
         }
         
-        # For Google, use the provided API key if no environment variable is set
+        # Google keys are read from the environment only; never hardcode one here.
         if self.llm_provider == "google":
             env_key = os.getenv("GOOGLE_API_KEY")
             if env_key:
                 logger.info("✅ Found Google API key from environment")
                 return env_key
-            else:
-                # Use the provided Google API key
-                provided_key = "AIzaSyAZJ0lS59gNg2qxp93vd78cL1BGiIyUc7M"
-                logger.info("✅ Using provided Google Gemini API key")
-                return provided_key
+            logger.error(
+                "❌ GOOGLE_API_KEY is not set. Export it to enable Gemini-backed planning "
+                "and narrative; the platform falls back to local heuristics without it."
+            )
+            return None
         
         env_var = api_keys.get(self.llm_provider)
         if env_var:

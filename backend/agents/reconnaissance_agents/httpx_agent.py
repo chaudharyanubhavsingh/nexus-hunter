@@ -3,6 +3,7 @@ Enhanced HTTPX Agent for HTTP Service Detection
 """
 
 import asyncio
+import os
 from typing import Dict, List, Any, Optional
 from loguru import logger
 from agents.base import BaseAgent
@@ -13,7 +14,7 @@ class HttpxAgent(BaseAgent):
     
     def __init__(self):
         super().__init__("HTTPX Service Detection", "http_detection")
-        self.httpx_path = "/Users/anubhav.chaudhary/go/bin/httpx"
+        self.httpx_path = os.getenv("NEXUS_HTTPX_BIN", "httpx")
     
     async def execute(self, target_domain: str, config: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Execute HTTPX HTTP service detection and URL discovery"""

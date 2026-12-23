@@ -23,7 +23,7 @@ class KatanaAgent(BaseAgent):
     def __init__(self):
         super().__init__("katana_agent")
         self.tool_command = "katana"
-        self.tool_path = "/Users/anubhav.chaudhary/go/bin/katana"
+        self.tool_path = os.getenv("NEXUS_KATANA_BIN", "katana")
         
     async def crawl_and_discover(
         self,

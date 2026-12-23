@@ -24,7 +24,7 @@ class ParamSpiderAgent(BaseAgent):
     def __init__(self):
         super().__init__("paramspider_agent")
         self.tool_command = "paramspider"
-        self.tool_path = "/Users/anubhav.chaudhary/Library/Python/3.9/bin/paramspider"
+        self.tool_path = os.getenv("NEXUS_PARAMSPIDER_BIN", "paramspider")
         self.results_dir = "results"
         
     async def discover_parameters(

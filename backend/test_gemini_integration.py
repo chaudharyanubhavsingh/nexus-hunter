@@ -44,7 +44,7 @@ async def test_gemini_integration():
     print("-" * 50)
     
     test_context = {
-        "target": "hackthissite.org",
+        "target": "http://localhost:3002",
         "scan_type": "reconnaissance", 
         "business_context": "security_assessment"
     }
@@ -94,15 +94,18 @@ async def test_direct_gemini_call():
     try:
         import google.generativeai as genai
         
-        # Configure with the API key
-        api_key = "AIzaSyAZJ0lS59gNg2qxp93vd78cL1BGiIyUc7M"
+        # Configure with the API key from the environment
+        api_key = os.getenv("GOOGLE_API_KEY")
+        if not api_key:
+            print("⚠️  GOOGLE_API_KEY is not set, skipping the direct Gemini call")
+            return False
         genai.configure(api_key=api_key)
         
         # Create model
         model = genai.GenerativeModel('gemini-1.5-flash')
         
         # Test prompt
-        prompt = """You are a cybersecurity expert. Analyze the target "hackthissite.org" and provide:
+        prompt = """You are a cybersecurity expert. Analyze the target "http://localhost:3002" and provide:
 1. What type of target this appears to be
 2. Recommended reconnaissance approach  
 3. Key security considerations

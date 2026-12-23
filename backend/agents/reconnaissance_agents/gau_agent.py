@@ -4,6 +4,7 @@ Professional URL discovery from multiple sources including Wayback Machine
 """
 
 import asyncio
+import os
 import json
 import subprocess
 from typing import Dict, List, Any, Optional
@@ -22,7 +23,7 @@ class GAUAgent(BaseAgent):
     def __init__(self):
         super().__init__("gau_agent")
         self.tool_command = "gau"
-        self.tool_path = "/Users/anubhav.chaudhary/go/bin/gau"
+        self.tool_path = os.getenv("NEXUS_GAU_BIN", "gau")
         
     async def discover_urls(
         self,

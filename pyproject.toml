@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "nexus-hunter"
 version = "1.0.0"
-description = "Autonomous Bug Bounty Intelligence Platform"
+description = "Autonomous web security scanner: recon, vulnerability detection, exploitation and reporting"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 authors = [
-    {name = "Nexus Security Research", email = "research@nexus-sec.io"},
+    {name = "Anubhav Chaudhary"},
 ]
 keywords = ["security", "bug-bounty", "penetration-testing", "automation"]
 classifiers = [
@@ -68,13 +68,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/nexus-security/nexus-hunter"
-Documentation = "https://docs.nexus-hunter.io"
-Repository = "https://github.com/nexus-security/nexus-hunter.git"
-Issues = "https://github.com/nexus-security/nexus-hunter/issues"
-
-[project.scripts]
-nexus-hunter = "nexus_hunter.cli:main"
+Homepage = "https://github.com/chaudharyanubhavsingh/nexus-hunter"
+Repository = "https://github.com/chaudharyanubhavsingh/nexus-hunter.git"
+Issues = "https://github.com/chaudharyanubhavsingh/nexus-hunter/issues"
 
 [tool.black]
 line-length = 88

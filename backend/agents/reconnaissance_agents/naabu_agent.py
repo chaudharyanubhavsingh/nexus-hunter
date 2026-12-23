@@ -3,6 +3,7 @@ Enhanced Naabu Agent for Professional Port Scanning
 """
 
 import asyncio
+import os
 from typing import Dict, List, Any, Optional
 from loguru import logger
 from agents.base import BaseAgent
@@ -13,7 +14,7 @@ class NaabuAgent(BaseAgent):
     
     def __init__(self):
         super().__init__("Naabu Port Scanner", "port_scanning")
-        self.naabu_path = "/Users/anubhav.chaudhary/go/bin/naabu"
+        self.naabu_path = os.getenv("NEXUS_NAABU_BIN", "naabu")
     
     async def execute(self, target_domain: str, config: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Execute Naabu port scanning"""

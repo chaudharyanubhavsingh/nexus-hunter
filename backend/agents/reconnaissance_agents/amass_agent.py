@@ -4,6 +4,7 @@ Enhanced subdomain enumeration with passive and active techniques
 """
 
 import asyncio
+import os
 import json
 import subprocess
 from typing import Dict, List, Any, Optional
@@ -20,7 +21,7 @@ class AmassAgent(BaseAgent):
     
     def __init__(self):
         super().__init__("AMASS Advanced Subdomain Discovery", "advanced_discovery")
-        self.amass_path = "/Users/anubhav.chaudhary/go/bin/amass"
+        self.amass_path = os.getenv("NEXUS_AMASS_BIN", "amass")
         self.supported_modes = ["passive", "active", "comprehensive"]
     
     async def execute(self, target_domain: str, config: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
